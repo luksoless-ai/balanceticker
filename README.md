@@ -140,4 +140,3 @@ The unit suite covers money parsing and formatting, label and date validation, r
 - v1 intentionally has no entry editing — delete an entry and add it again if you need to change it.
 - Data does not sync between browsers or devices; use the same browser profile to keep your ledger.
 - Currency is fixed to USD with US formatting.
- 
