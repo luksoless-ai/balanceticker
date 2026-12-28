@@ -1,0 +1,342 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif,
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace,
+    SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-background: #050807;
+  --color-surface: #0a110e;
+  --color-surface-2: #0e1714;
+  --color-surface-3: #14211c;
+  --color-line: #1a2a24;
+  --color-line-strong: #2c433a;
+  --color-ink: #eef4f0;
+  --color-muted: #95a79f;
+  --color-faint: #7a8e85;
+  --color-accent: #c8f751;
+  --color-accent-strong: #d8ff72;
+  --color-accent-ink: #0a1205;
+  --color-positive: #c8f751;
+  --color-negative: #ff6675;
+  --color-warning: #ffbe5c;
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--color-background);
+    background-image:
+      radial-gradient(
+        960px 560px at 10% -12%,
+        rgba(200, 247, 81, 0.09),
+        transparent 62%
+      ),
+      radial-gradient(
+        900px 620px at 100% 0%,
+        rgba(64, 150, 125, 0.1),
+        transparent 58%
+      );
+    background-attachment: fixed;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  button,
+  a,
+  input {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  input[type="date"] {
+    color-scheme: dark;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 150ms ease;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: var(--color-line-strong);
+  }
+}
+
+@layer components {
+  .panel {
+    position: relative;
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    background:
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.024) 0%,
+        rgba(255, 255, 255, 0) 38%
+      ),
+      var(--color-surface);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.035),
+      0 24px 60px -36px rgba(0, 0, 0, 0.9);
+  }
+
+  .eyebrow {
+    @apply font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-muted;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-md border border-line bg-white/[0.025] px-2 py-1 font-mono text-[9px] font-medium uppercase tracking-[0.16em] text-muted;
+  }
+
+  .field-label {
+    @apply mb-1.5 block font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-muted;
+  }
+
+  .field {
+    @apply h-12 w-full rounded-xl border border-line bg-background/70 px-3.5 text-[15px] text-ink outline-none transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-faint hover:border-line-strong focus:border-accent/80 focus:bg-background focus:shadow-[0_0_0_3px_rgba(200,247,81,0.13)];
+  }
+
+  .field[aria-invalid="true"] {
+    @apply border-negative/70 focus:border-negative focus:shadow-[0_0_0_3px_rgba(255,102,117,0.13)];
+  }
+
+  .field-error {
+    @apply mt-1.5 flex items-center gap-1.5 text-xs text-negative;
+  }
+
+  .icon-button {
+    @apply inline-flex size-10 items-center justify-center rounded-xl border border-line bg-surface/70 text-muted transition-[color,background-color,border-color,transform] duration-200 hover:border-line-strong hover:bg-surface-2 hover:text-ink active:scale-[0.97];
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "tnum" 1, "lnum" 1;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Decorative backgrounds                                                     */
+/* -------------------------------------------------------------------------- */
+
+.terminal-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(
+    ellipse 85% 58% at 50% 0%,
+    black 20%,
+    transparent 82%
+  );
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: linear-gradient(105deg, transparent 30%, black 100%);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Chart + motion                                                             */
+/* -------------------------------------------------------------------------- */
+
+.chart-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-line 850ms cubic-bezier(0.22, 0.8, 0.25, 1) forwards;
+}
+
+.chart-area {
+  animation: area-in 700ms ease-out both;
+}
+
+.chart-dot-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dot-pulse 2.6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+
+.rise-in {
+  animation: rise-in 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.entry-row {
+  animation: row-in 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.toast-in {
+  animation: toast-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.toast-progress {
+  transform-origin: left;
+  animation: toast-progress 6000ms linear forwards;
+}
+
+.settings-dialog {
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 1.25rem;
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.settings-dialog::backdrop {
+  background: rgba(2, 5, 4, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.settings-dialog[open] {
+  animation: dialog-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes draw-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes area-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dot-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(3.4);
+    opacity: 0;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateX(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toast-progress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
